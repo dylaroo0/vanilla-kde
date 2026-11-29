@@ -16,7 +16,6 @@ stages:
       - name: prepare
         type: shell
         commands:
-          - lpkg --unlock
           - apt-get update
 
       - name: install-kde-plasma
@@ -54,6 +53,4 @@ stages:
       - name: cleanup
         type: shell
         commands:
-          - apt-get autoremove -y
           - apt-get clean
-          - lpkg --lock
