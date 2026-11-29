@@ -1,12 +1,24 @@
 name: vanilla-kde
 id: vanilla-kde
+vibversion: 1.1.0
+
 stages:
   - id: build
-    base: ghcr.io/vanilla-os/core:main
+    base: ghcr.io/vanilla-os/core:v3
+    addincludes: true
     singlelayer: false
     labels:
       maintainer: Custom KDE Build
+    args:
+      DEBIAN_FRONTEND: noninteractive
+
     modules:
+      - name: prepare
+        type: shell
+        commands:
+          - lpkg --unlock
+          - apt-get update
+
       - name: install-kde-plasma
         type: apt
         sources:
@@ -27,9 +39,21 @@ stages:
               - pipewire-audio
               - wireplumber
               - mesa-vulkan-drivers
-              - intel-media-va-driver
+
       - name: enable-sddm
         type: shell
         commands:
           - systemctl enable sddm
           - systemctl set-default graphical.target
+
+      - name: set-image-name-abroot
+        type: includes
+        includes:
+          - modules/80-set-image-abroot-config.yml
+
+      - name: cleanup
+        type: shell
+        commands:
+          - apt-get autoremove -y
+          - apt-get clean
+          - lpkg --lock
