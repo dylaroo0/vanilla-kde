@@ -8,8 +8,6 @@
     "name": "changed_automatically_by_vib",
     "tag": "main",
 
-    "iPkgMngPre": "lpkg --unlock",
-    "iPkgMngPost": "lpkg --lock",
     "iPkgMngAdd": "apt-get install -y",
     "iPkgMngRm": "apt-get remove -y --autoremove",
     "iPkgMngApi": "https://packages.vanillaos.org/api/pkg/{packageName}",
